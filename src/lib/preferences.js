@@ -28,6 +28,7 @@ var defaults = {
     'copy.format.enabled.textCSVSwap': true,
     'copy.format.enabled.textHTML': true,
     'copy.format.enabled.textHTMLCSS': true,
+    'copy.format.enabled.textMarkdown': true,
     'copy.format.enabled.textTabs': true,
     'copy.format.enabled.textTabsSwap': true,
     'copy.format.enabled.textTextile': true,
@@ -101,6 +102,11 @@ var copyFormats = [
         "id": "textHTML",
         "name": "HTML",
         "desc": "Copy as HTML source, without formatting"
+    },
+    {
+        "id": "textMarkdown",
+        "name": "Markdown",
+        "desc": "Copy as a Markdown table"
     },
     {
         "id": "textTextile",

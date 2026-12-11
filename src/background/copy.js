@@ -30,6 +30,34 @@ function asCSV(mat) {
     }).join('\n');
 }
 
+function asMarkdown(mat) {
+    mat = matrix.map(trimTextMatrix(mat), function (row, cell) {
+        return cell.replace(/\|/g, '\\|');
+    });
+
+    if (!mat.length)
+        return '';
+
+    // GitHub Flavored Markdown needs a header row: the first row is used as such.
+    var widths = mat[0].map(function (_, ci) {
+        return Math.max(3, Math.max.apply(null, matrix.column(mat, ci).map(function (cell) {
+            return cell.length;
+        })));
+    });
+
+    var line = function (cells) {
+        return '| ' + cells.map(function (cell, ci) {
+            return cell + ' '.repeat(widths[ci] - cell.length);
+        }).join(' | ') + ' |';
+    };
+
+    var separator = widths.map(function (w) {
+        return '-'.repeat(w);
+    });
+
+    return [line(mat[0]), line(separator)].concat(mat.slice(1).map(line)).join('\n');
+}
+
 function asTextile(mat, withHTML) {
     var rows = mat.map(function (row) {
 
@@ -119,6 +147,13 @@ M.formats.textHTMLCSS = {
     opts: {method: 'clipboard', withSelection: true, keepStyles: true, keepHidden: true},
     exec: function (t) {
         clipboard.copyText(util.reduceWhitespace(t.html()))
+    }
+};
+
+M.formats.textMarkdown = {
+    opts: {method: 'clipboard', withSelection: true, keepStyles: false, keepHidden: false},
+    exec: function (t) {
+        clipboard.copyText(asMarkdown(t.textMatrix()))
     }
 };
 
